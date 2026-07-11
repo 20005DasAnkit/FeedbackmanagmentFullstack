@@ -10,7 +10,6 @@ namespace Authservice.Service
     public class ExportService : IExportService
     {
         private readonly IFeedbackRepository _feedbackRepository;
-
         public ExportService(IFeedbackRepository feedbackRepository)
         {
             _feedbackRepository = feedbackRepository;
