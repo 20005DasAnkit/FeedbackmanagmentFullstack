@@ -58,175 +58,173 @@ export default function SubmittedFormsPage() {
 
   // ================= UI ==================
   return (
-  <div className="submitted-page">
+    <div className="submitted-page">
 
-    <div className="dashboard-header">
+      <div className="dashboard-header">
 
-      <div>
-        <span className="page-tag">
-          MY SUBMISSIONS
-        </span>
+        <div>
+          <span className="page-tag">
+            MY SUBMISSIONS
+          </span>
 
-        <h1>Submitted Forms</h1>
+          <h1>Submitted Forms</h1>
 
-        <p>
-          View all forms you have already submitted.
-        </p>
+          <p>
+            View all forms you have already submitted.
+          </p>
+        </div>
+
+        <div className="response-counter">
+          {feedbacks.length} Submitted
+        </div>
+
       </div>
 
-      <div className="response-counter">
-        {feedbacks.length} Submitted
-      </div>
+      {loading ? (
 
-    </div>
+        <div className="empty-state">
+          <h2>Loading...</h2>
+        </div>
 
-    {loading ? (
+      ) : feedbacks.length === 0 ? (
 
-      <div className="empty-state">
-        <h2>Loading...</h2>
-      </div>
+        <div className="empty-state">
+          <h2>No Submitted Forms</h2>
+          <p>
+            Forms you submit will appear here.
+          </p>
+        </div>
 
-    ) : feedbacks.length === 0 ? (
+      ) : (
 
-      <div className="empty-state">
-        <h2>No Submitted Forms</h2>
-        <p>
-          Forms you submit will appear here.
-        </p>
-      </div>
+        <div className="submitted-table">
 
-    ) : (
+          <div className="table-header">
 
-      <div className="submitted-table">
+            <div>Form</div>
+            <div>Name</div>
+            <div>Designation</div>
+            <div>Final Note</div>
+            <div>Action</div>
 
-        <div className="table-header">
+          </div>
 
-          <div>Form</div>
-          <div>Name</div>
-          <div>Designation</div>
-          <div>Final Note</div>
-          <div>Action</div>
+          {feedbacks.map((f) => (
+
+            <div
+              className="table-row"
+              key={f.id}
+            >
+
+              <div>{f.formTitle}</div>
+              <div>{f.name}</div>
+              <div>{f.designation}</div>
+
+              <div>
+                {f.finalNote || "-"}
+              </div>
+
+              <div>
+
+                <button
+                  className="view-btn"
+                  onClick={() =>
+                    setSelectedFeedback(f)
+                  }
+                >
+                  View
+                </button>
+
+              </div>
+
+            </div>
+
+          ))}
 
         </div>
 
-        {feedbacks.map((f) => (
+      )}
+
+      {selectedFeedback && (
+
+        <div
+          className="modal-overlay"
+          onClick={() =>
+            setSelectedFeedback(null)
+          }
+        >
 
           <div
-            className="table-row"
-            key={f.id}
+            className="modal-content"
+            onClick={(e) =>
+              e.stopPropagation()
+            }
           >
 
-            <div>{f.formTitle}</div>
+            <div className="modal-header">
 
-            <div>{f.name}</div>
-
-            <div>{f.designation}</div>
-
-            <div>
-              {f.finalNote || "-"}
-            </div>
-
-            <div>
+              <h2>
+                {selectedFeedback.formTitle}
+              </h2>
 
               <button
-                className="view-btn"
+                className="close-btn"
                 onClick={() =>
-                  setSelectedFeedback(f)
+                  setSelectedFeedback(null)
                 }
               >
-                View
+                ✕
               </button>
 
             </div>
 
-          </div>
+            <div className="answers-table-wrapper">
 
-        ))}
+              <table className="answers-table">
 
-      </div>
+                <thead>
+                  <tr>
+                    <th>Question</th>
+                    <th>Answer</th>
+                  </tr>
+                </thead>
 
-    )}
+                <tbody>
 
-    {selectedFeedback && (
+                  {(selectedFeedback.answers || []).map(
+                    (a, i) => (
 
-      <div
-        className="modal-overlay"
-        onClick={() =>
-          setSelectedFeedback(null)
-        }
-      >
+                      <tr key={i}>
+                        <td>{a.question}</td>
+                        <td>{a.answer}</td>
+                      </tr>
 
-        <div
-          className="modal-content"
-          onClick={(e) =>
-            e.stopPropagation()
-          }
-        >
+                    )
+                  )}
 
-          <div className="modal-header">
+                </tbody>
 
-            <h2>
-              {selectedFeedback.formTitle}
-            </h2>
+              </table>
 
-            <button
-              className="close-btn"
-              onClick={() =>
-                setSelectedFeedback(null)
-              }
-            >
-              ✕
-            </button>
+            </div>
 
-          </div>
+            <div className="final-note">
 
-          <div className="answers-table-wrapper">
+              <h4>Final Note</h4>
 
-            <table className="answers-table">
+              <p>
+                {selectedFeedback.finalNote ||
+                  "No final note"}
+              </p>
 
-              <thead>
-                <tr>
-                  <th>Question</th>
-                  <th>Answer</th>
-                </tr>
-              </thead>
-
-              <tbody>
-
-                {(selectedFeedback.answers || []).map(
-                  (a, i) => (
-
-                    <tr key={i}>
-                      <td>{a.question}</td>
-                      <td>{a.answer}</td>
-                    </tr>
-
-                  )
-                )}
-
-              </tbody>
-
-            </table>
-
-          </div>
-
-          <div className="final-note">
-
-            <h4>Final Note</h4>
-
-            <p>
-              {selectedFeedback.finalNote ||
-                "No final note"}
-            </p>
+            </div>
 
           </div>
 
         </div>
 
-      </div>
+      )}
 
-    )}
-
-  </div>
-);
+    </div>
+  );
 }
