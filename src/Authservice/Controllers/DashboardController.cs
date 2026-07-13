@@ -11,9 +11,7 @@ public class DashboardController : ControllerBase
 {
     private readonly AppDbContext _context;
 
-    public DashboardController(
-        AppDbContext context
-    )
+    public DashboardController(AppDbContext context)
     {
         _context = context;
     }
@@ -41,15 +39,13 @@ public class DashboardController : ControllerBase
         var result = new DashboardStatsDTO
         {
             TotalForms = totalForms,
-
             TotalFeedbacks = totalFeedbacks,
-
             Rating = rating
         };
 
         return Ok(result);
     }
-    
+
     [HttpGet("feedback-activity")]
     public async Task<IActionResult> GetFeedbackActivity()
     {

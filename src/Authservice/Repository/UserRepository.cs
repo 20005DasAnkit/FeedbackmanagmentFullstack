@@ -32,26 +32,28 @@ namespace Authservice.Repository
             await _context.SaveChangesAsync();
         }
 
-       public async Task UpdateUserAsync(User user)
-{
-    var existingUser = await _context.Users
-        .FirstOrDefaultAsync(u => u.Id == user.Id);
+        public async Task UpdateUserAsync(User user)
+        {
+            var existingUser = await _context.Users
+                .FirstOrDefaultAsync(u => u.Id == user.Id);
 
-    if (existingUser == null)
-        return;
+            if (existingUser == null)
+                return;
 
-    // Only update fields you actually want to change
-    existingUser.Name = user.Name;
-    existingUser.Email = user.Email;
-    existingUser.RefreshToken = user.RefreshToken;
-    existingUser.Role = user.Role;
-    existingUser.Password = user.Password;
+            // Only update fields you actually want to change
+            existingUser.Name = user.Name;
+            existingUser.Email = user.Email;
+            existingUser.RefreshToken = user.RefreshToken;
+            existingUser.Role = user.Role;
+            existingUser.Password = user.Password;
 
-    await _context.SaveChangesAsync();
-}
+            await _context.SaveChangesAsync();
+        }
+
         public async Task DeleteUserAsync(Guid id)
         {
-            var user = await _context.Users.FirstOrDefaultAsync(u => u.Id == id);
+            var user = await _context.Users
+                .FirstOrDefaultAsync(u => u.Id == id);
 
             if (user != null)
             {
@@ -59,14 +61,16 @@ namespace Authservice.Repository
                 await _context.SaveChangesAsync();
             }
         }
+
         public async Task<User> GetUserByRefreshTokenAsync(string refreshToken)
         {
             return await _context.Users
                 .FirstOrDefaultAsync(u => u.RefreshToken == refreshToken);
         }
+
         public async Task<int> GetUsersCountAsync()
-{
-    return await _context.Users.CountAsync();
-}
+        {
+            return await _context.Users.CountAsync();
+        }
     }
 }
